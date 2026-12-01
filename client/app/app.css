@@ -1,0 +1,450 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ─────────────────────────────────────────────────────────────
+   Yukino Ecomm · design tokens
+   A solid Tencent-blue theme on cool neutral surfaces. Every
+   component consumes these semantic names, so the whole UI
+   re-themes in one place. No gradients on theme colors.
+   ───────────────────────────────────────────────────────────── */
+:root {
+  /* Primary — Tencent blue (solid, never gradient) */
+  --primary: #006eff;
+  --on-primary: #ffffff;
+  --primary-container: #d9eaff;
+  --on-primary-container: #003b8e;
+
+  /* Secondary — muted slate */
+  --secondary: #55627a;
+  --on-secondary: #ffffff;
+  --secondary-container: #e1e8f5;
+  --on-secondary-container: #344157;
+
+  /* Tertiary — deep ocean blue, a tonal accent next to primary */
+  --tertiary: #0052d9;
+  --on-tertiary: #ffffff;
+  --tertiary-container: #d6e5ff;
+  --on-tertiary-container: #00306e;
+
+  /* Feedback */
+  --error: #bc3742;
+  --on-error: #ffffff;
+  --error-container: #ffd9dc;
+  --on-error-container: #70131d;
+
+  --success: #247a52;
+  --on-success: #ffffff;
+  --success-container: #cceedd;
+  --on-success-container: #0b4b30;
+
+  --warning: #96601a;
+  --on-warning: #ffffff;
+  --warning-container: #ffe9c7;
+  --on-warning-container: #5c3b08;
+
+  /* Surfaces — cool neutral with a hint of blue */
+  --surface: #f7f9fc;
+  --surface-dim: #dee4ee;
+  --surface-bright: #ffffff;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f1f4f9;
+  --surface-container: #e9eef5;
+  --surface-container-high: #e1e7f0;
+  --surface-container-highest: #d9e0eb;
+  --on-surface: #1c2431;
+  --on-surface-variant: #566174;
+  --outline: #7d8899;
+  --outline-variant: #d2d9e4;
+  --inverse-surface: #2e3746;
+  --inverse-on-surface: #f1f4f9;
+  --scrim: #131a24;
+
+  --card: #ffffff;
+  --card-hover: #f7fafd;
+
+  --terminal: #1f2733;
+  --terminal-ink: #eef2f8;
+
+  /* Charts — Tencent-anchored, harmonious eight-tone set */
+  --chart-1: #006eff;
+  --chart-2: #e0603f;
+  --chart-3: #e0a021;
+  --chart-4: #2f9c73;
+  --chart-5: #ec7b3c;
+  --chart-6: #3d9fb4;
+  --chart-7: #8265d8;
+  --chart-8: #d7598f;
+
+  /* Elevation — cool blue-grey tint, not flat grey */
+  --e-key: rgb(24 52 96 / 18%);
+  --e-amb: rgb(24 52 96 / 8%);
+
+  @apply scheme-light;
+}
+
+.dark {
+  --primary: #7cb2ff;
+  --on-primary: #06315f;
+  --primary-container: #154187;
+  --on-primary-container: #d9eaff;
+
+  --secondary: #b6c2d4;
+  --on-secondary: #263140;
+  --secondary-container: #3d495c;
+  --on-secondary-container: #e1e8f5;
+
+  --tertiary: #8fbaff;
+  --on-tertiary: #052b63;
+  --tertiary-container: #1a3a72;
+  --on-tertiary-container: #d6e5ff;
+
+  --error: #ffb3b8;
+  --on-error: #6a101a;
+  --error-container: #8a1b27;
+  --on-error-container: #ffdade;
+
+  --success: #86d7ae;
+  --on-success: #0a4229;
+  --success-container: #195c3c;
+  --on-success-container: #d1f1df;
+
+  --warning: #f3cf82;
+  --on-warning: #4c3505;
+  --warning-container: #6b4b09;
+  --on-warning-container: #ffe9c7;
+
+  --surface: #101620;
+  --surface-dim: #101620;
+  --surface-bright: #333c4b;
+  --surface-container-lowest: #0a0f17;
+  --surface-container-low: #171e29;
+  --surface-container: #1d2531;
+  --surface-container-high: #273140;
+  --surface-container-highest: #323c4c;
+  --on-surface: #e9eef6;
+  --on-surface-variant: #bcc7d6;
+  --outline: #8493a8;
+  --outline-variant: #414c5d;
+  --inverse-surface: #e9eef6;
+  --inverse-on-surface: #2e3746;
+
+  --card: #1d2531;
+  --card-hover: #273140;
+
+  --terminal: #0a0f17;
+  --terminal-ink: #eef2f8;
+
+  --chart-1: #7cb2ff;
+  --chart-2: #f28e70;
+  --chart-3: #f3c65f;
+  --chart-4: #6ecfa5;
+  --chart-5: #f7a06b;
+  --chart-6: #6cc4d8;
+  --chart-7: #ad97f0;
+  --chart-8: #ef8fb8;
+
+  --e-key: rgb(0 0 0 / 55%);
+  --e-amb: rgb(0 0 0 / 32%);
+
+  @apply scheme-dark;
+}
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-primary-container: var(--primary-container);
+  --color-on-primary-container: var(--on-primary-container);
+  --color-secondary: var(--secondary);
+  --color-on-secondary: var(--on-secondary);
+  --color-secondary-container: var(--secondary-container);
+  --color-on-secondary-container: var(--on-secondary-container);
+  --color-tertiary: var(--tertiary);
+  --color-on-tertiary: var(--on-tertiary);
+  --color-tertiary-container: var(--tertiary-container);
+  --color-on-tertiary-container: var(--on-tertiary-container);
+
+  --color-error: var(--error);
+  --color-on-error: var(--on-error);
+  --color-error-container: var(--error-container);
+  --color-on-error-container: var(--on-error-container);
+  --color-success: var(--success);
+  --color-on-success: var(--on-success);
+  --color-success-container: var(--success-container);
+  --color-on-success-container: var(--on-success-container);
+  --color-warning: var(--warning);
+  --color-on-warning: var(--on-warning);
+  --color-warning-container: var(--warning-container);
+  --color-on-warning-container: var(--on-warning-container);
+
+  --color-surface: var(--surface);
+  --color-surface-dim: var(--surface-dim);
+  --color-surface-bright: var(--surface-bright);
+  --color-surface-container-lowest: var(--surface-container-lowest);
+  --color-surface-container-low: var(--surface-container-low);
+  --color-surface-container: var(--surface-container);
+  --color-surface-container-high: var(--surface-container-high);
+  --color-surface-container-highest: var(--surface-container-highest);
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-variant: var(--on-surface-variant);
+  --color-outline: var(--outline);
+  --color-outline-variant: var(--outline-variant);
+  --color-inverse-surface: var(--inverse-surface);
+  --color-inverse-on-surface: var(--inverse-on-surface);
+  --color-scrim: var(--scrim);
+  --color-card: var(--card);
+  --color-card-hover: var(--card-hover);
+  --color-terminal: var(--terminal);
+  --color-terminal-ink: var(--terminal-ink);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+  --color-chart-7: var(--chart-7);
+  --color-chart-8: var(--chart-8);
+
+  /* Derived interactive tones */
+  --color-primary-hover: color-mix(
+    in srgb,
+    var(--primary) 90%,
+    var(--on-primary)
+  );
+  --color-primary-pressed: color-mix(
+    in srgb,
+    var(--primary) 82%,
+    var(--on-primary)
+  );
+  --color-error-hover: color-mix(in srgb, var(--error) 90%, var(--on-error));
+  --color-error-pressed: color-mix(in srgb, var(--error) 82%, var(--on-error));
+  --color-success-hover: color-mix(
+    in srgb,
+    var(--success) 90%,
+    var(--on-success)
+  );
+  --color-primary-container-hover: color-mix(
+    in srgb,
+    var(--primary-container) 88%,
+    var(--on-primary-container)
+  );
+  --color-secondary-container-hover: color-mix(
+    in srgb,
+    var(--secondary-container) 88%,
+    var(--on-secondary-container)
+  );
+  --color-tertiary-container-hover: color-mix(
+    in srgb,
+    var(--tertiary-container) 88%,
+    var(--on-tertiary-container)
+  );
+  --color-error-container-hover: color-mix(
+    in srgb,
+    var(--error-container) 88%,
+    var(--on-error-container)
+  );
+  --color-success-container-hover: color-mix(
+    in srgb,
+    var(--success-container) 88%,
+    var(--on-success-container)
+  );
+  --color-warning-container-hover: color-mix(
+    in srgb,
+    var(--warning-container) 88%,
+    var(--on-warning-container)
+  );
+
+  /* Elevation */
+  --shadow-e1: 0 1px 2px 0 var(--e-key), 0 1px 3px 1px var(--e-amb);
+  --shadow-e2: 0 1px 2px 0 var(--e-key), 0 3px 7px 2px var(--e-amb);
+  --shadow-e3: 0 2px 4px 0 var(--e-key), 0 6px 12px 3px var(--e-amb);
+  --shadow-e4: 0 3px 6px 0 var(--e-key), 0 10px 18px 5px var(--e-amb);
+  --shadow-e5: 0 5px 10px 0 var(--e-key), 0 16px 28px 8px var(--e-amb);
+
+  /* Radii */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 28px;
+  --radius-2xl: 32px;
+  --radius-3xl: 40px;
+
+  /* Type scale */
+  --text-headline-large: 32px;
+  --text-headline-large--line-height: 40px;
+  --text-headline-medium: 28px;
+  --text-headline-medium--line-height: 36px;
+  --text-headline-small: 24px;
+  --text-headline-small--line-height: 32px;
+  --text-title-large: 22px;
+  --text-title-large--line-height: 28px;
+  --text-title-medium: 16px;
+  --text-title-medium--line-height: 24px;
+  --text-title-medium--font-weight: 500;
+  --text-title-small: 14px;
+  --text-title-small--line-height: 20px;
+  --text-title-small--font-weight: 500;
+  --text-body-large: 16px;
+  --text-body-large--line-height: 24px;
+  --text-body-medium: 14px;
+  --text-body-medium--line-height: 20px;
+  --text-body-small: 12px;
+  --text-body-small--line-height: 16px;
+  --text-label-large: 14px;
+  --text-label-large--line-height: 20px;
+  --text-label-large--font-weight: 500;
+  --text-label-medium: 12px;
+  --text-label-medium--line-height: 16px;
+  --text-label-medium--font-weight: 500;
+  --text-label-small: 11px;
+  --text-label-small--line-height: 16px;
+  --text-label-small--font-weight: 500;
+
+  /* Motion */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-decel: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --ease-accel: cubic-bezier(0.3, 0, 0.8, 0.15);
+
+  /* Typefaces */
+  --font-sans:
+    "Yukino Sans", "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    sans-serif;
+  --font-mono:
+    "Yukino Mono", "Maple Mono", "JetBrains Mono", "SF Mono", Menlo,
+    "Cascadia Code", "PingFang SC", "Microsoft YaHei", monospace;
+}
+
+html,
+body {
+  @apply min-h-full;
+}
+
+html {
+  @apply bg-surface;
+}
+
+/* Custom elements are inline by default; opt them into block layout. */
+app-shell,
+chat-page,
+admin-page,
+kb-page,
+rageval-page,
+review-page,
+observability-page,
+topics-page,
+topic-questions-page,
+acceptance-page,
+acceptance-eval-page,
+acceptance-data-page,
+acceptance-errors-page,
+not-found-page,
+admin-nav,
+theme-toggle,
+toast-host,
+job-row,
+job-button,
+message-bubble,
+lottie-anim,
+grouped-bar-chart,
+scan-line-chart,
+ring-gauge,
+cite-popover,
+ticket-modal,
+refund-modal,
+approve-dialog,
+mobile-drawer,
+conv-sidebar,
+retrieval-panel,
+ledger-panel,
+ledger-case-card {
+  @apply block;
+}
+
+@keyframes typing-bounce {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+.typing-dot {
+  @apply animate-[typing-bounce_1s_ease-in-out_infinite];
+}
+
+/* Ambient aurora — a soft wash of violet and ember behind the app. */
+body {
+  @apply font-sans text-on-surface bg-surface bg-fixed antialiased [text-rendering:optimizeLegibility];
+  @apply bg-[radial-gradient(48rem_34rem_at_108%_-8%,color-mix(in_srgb,var(--primary)_13%,transparent),transparent_62%),radial-gradient(42rem_30rem_at_-12%_4%,color-mix(in_srgb,var(--tertiary)_10%,transparent),transparent_58%),radial-gradient(38rem_28rem_at_50%_115%,color-mix(in_srgb,var(--chart-7)_8%,transparent),transparent_60%)];
+}
+
+.dark body {
+  @apply bg-[radial-gradient(50rem_36rem_at_108%_-8%,color-mix(in_srgb,var(--primary)_11%,transparent),transparent_62%),radial-gradient(42rem_30rem_at_-12%_4%,color-mix(in_srgb,var(--tertiary)_8%,transparent),transparent_58%),radial-gradient(38rem_28rem_at_50%_115%,color-mix(in_srgb,var(--chart-7)_7%,transparent),transparent_60%)];
+}
+
+::selection {
+  @apply bg-primary-container text-on-primary-container;
+}
+
+:focus-visible {
+  @apply outline-solid outline-2 outline-primary outline-offset-2;
+}
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  @apply outline-none;
+}
+
+/* Slim, unobtrusive scrollbars */
+.scroll-slim {
+  @apply [scrollbar-width:thin] [scrollbar-color:var(--outline-variant)_transparent];
+}
+.scroll-slim::-webkit-scrollbar {
+  @apply size-[10px];
+}
+.scroll-slim::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+.scroll-slim::-webkit-scrollbar-thumb {
+  @apply bg-outline-variant border-2 border-transparent rounded-full bg-clip-content;
+}
+.scroll-slim::-webkit-scrollbar-thumb:hover {
+  @apply bg-outline;
+}
+
+/* Tabular numerals for aligned metrics */
+.num {
+  @apply text-right tabular-nums;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Reusable polish classes
+   ───────────────────────────────────────────────────────────── */
+
+/* Frosted surface for floating chrome */
+.glass {
+  @apply bg-[color-mix(in_srgb,var(--card)_86%,transparent)] backdrop-blur-[12px] backdrop-saturate-[1.4];
+}
+
+/* Hairline top highlight, like light catching a card edge */
+.edge-lit {
+  @apply relative;
+}
+.edge-lit::before {
+  @apply absolute inset-x-0 top-0 h-px rounded-[inherit] pointer-events-none content-[''];
+  @apply bg-[linear-gradient(90deg,transparent,color-mix(in_srgb,var(--primary)_26%,transparent)_22%,color-mix(in_srgb,var(--tertiary)_20%,transparent)_78%,transparent)];
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    @apply [animation-duration:0.01ms]! [animation-iteration-count:1]! [transition-duration:0.01ms]!;
+  }
+}

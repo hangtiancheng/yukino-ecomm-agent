@@ -1,0 +1,161 @@
+import { embedQuery } from "./embeddings.ts";
+import { rerank } from "./rerank.ts";
+
+import { embeddingsEnabled, rerankEnabled, settings } from "#/config.ts";
+import type { KnowledgeHit } from "#/kb/store.ts";
+import * as store from "#/kb/store.ts";
+import { childLogger } from "#/logger.ts";
+
+const log = childLogger("retrieval");
+let warnedNoEmbeddings = false;
+let warnedNoRerank = false;
+
+const CLAUSE_RE = /[,，;；?？。]/;
+const MIN_CLAUSE = 4;
+
+export function splitClauses(query: string): string[] {
+  const parts = String(query ?? "")
+    .split(CLAUSE_RE)
+    .map((p) => p.trim())
+    .filter((p) => p.length >= MIN_CLAUSE);
+  return parts.length >= 2 ? parts : [query];
+}
+
+function mergeRoundRobin(lists: KnowledgeHit[][]): KnowledgeHit[] {
+  const out: KnowledgeHit[] = [];
+  const seenId = new Set<string | number>();
+  const seenSec = new Set<string>();
+  const tail: KnowledgeHit[] = [];
+  const max = Math.max(0, ...lists.map((l) => l.length));
+  for (let i = 0; i < max; i += 1) {
+    for (const list of lists) {
+      const hit = list[i];
+      if (!hit) {
+        continue;
+      }
+      const key = hit.id ?? `${hit.section_path}:${hit.question}`;
+      if (seenId.has(key)) {
+        continue;
+      }
+      seenId.add(key);
+      const sec = hit.section_path || "";
+      if (seenSec.has(sec)) {
+        tail.push(hit);
+      } else {
+        seenSec.add(sec);
+        out.push(hit);
+      }
+    }
+  }
+  return [...out, ...tail];
+}
+
+export function arrangeHeadTail<T>(items: T[]): T[] {
+  if (items.length <= 2) {
+    return items;
+  }
+  return [items[0], ...items.slice(2), items[1]];
+}
+
+function scoreAsConfidence(hits: KnowledgeHit[]): KnowledgeHit[] {
+  const top = hits.reduce((max, hit) => Math.max(max, hit.score), 0);
+  if (top <= 0) {
+    return hits;
+  }
+  return hits.map((hit) => ({
+    ...hit,
+    rerank_score: Number((hit.score / top).toFixed(4)),
+  }));
+}
+
+export interface SearchOptions {
+  strategy?: "vector" | "bm25" | "hybrid" | "hybrid_rerank";
+  topK?: number | null;
+  category?: string | null;
+  bm25Text?: string | null;
+  split?: boolean;
+}
+
+export async function searchKnowledge(
+  query: string,
+  options: SearchOptions = {},
+): Promise<KnowledgeHit[]> {
+  const {
+    strategy = "hybrid_rerank",
+    topK = null,
+    category = null,
+    bm25Text = null,
+    split = true,
+  } = options;
+  const k = topK || settings.rerankTopK;
+  const bm25Query = bm25Text || query;
+
+  if (split && settings.subquerySplit) {
+    const clauses = splitClauses(query);
+    if (clauses.length >= 2) {
+      const per: KnowledgeHit[][] = [];
+      for (const clause of clauses) {
+        per.push(
+          await searchKnowledge(clause, {
+            strategy,
+            topK: k,
+            category,
+            split: false,
+          }),
+        );
+      }
+      return mergeRoundRobin(per).slice(0, k);
+    }
+  }
+
+  if (strategy === "bm25") {
+    return store.bm25Search(bm25Query, k, category);
+  }
+  if (!embeddingsEnabled()) {
+    if (!warnedNoEmbeddings) {
+      log.warn(
+        { strategy },
+        "EMBED_API_KEY is not configured; falling back to BM25 retrieval",
+      );
+      warnedNoEmbeddings = true;
+    }
+    const hits = await store.bm25Search(bm25Query, k, category);
+    return strategy === "hybrid_rerank" ? scoreAsConfidence(hits) : hits;
+  }
+  if (strategy === "vector") {
+    const vector = await embedQuery(query);
+    return store.denseSearch(vector, k, category);
+  }
+
+  const vector = await embedQuery(query);
+  const candidateCount =
+    strategy === "hybrid" ? k : Math.max(k, settings.recallTopK);
+  const hits = await store.hybridSearch(
+    vector,
+    bm25Query,
+    candidateCount,
+    settings.recallTopK,
+    category,
+  );
+  if (strategy === "hybrid") {
+    return hits.slice(0, k);
+  }
+  if (!rerankEnabled()) {
+    if (!warnedNoRerank) {
+      log.warn(
+        "RERANK_API_KEY is not configured; returning hybrid hits without reranking",
+      );
+      warnedNoRerank = true;
+    }
+    return strategy === "hybrid_rerank"
+      ? scoreAsConfidence(hits.slice(0, k))
+      : hits.slice(0, k);
+  }
+
+  const docs = hits.map((h) => `${h.question} ${h.answer}`);
+  const ranked = await rerank(query, docs, k);
+  return ranked.map(([index, score]) => ({
+    ...hits[index],
+    rerank_score: score,
+  }));
+}

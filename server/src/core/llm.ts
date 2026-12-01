@@ -1,0 +1,174 @@
+import type { BaseLanguageModelInput } from "@langchain/core/language_models/base";
+import { RunnableLambda } from "@langchain/core/runnables";
+import type { Runnable } from "@langchain/core/runnables";
+import { ChatOpenAI } from "@langchain/openai";
+import { z } from "zod";
+
+import { settings } from "#/config.ts";
+import { childLogger } from "#/logger.ts";
+
+const log = childLogger("llm");
+const TRUTHY = new Set(["1", "true", "yes", "on"]);
+
+function slotSettings(slot: string): {
+  model: string;
+  baseUrl: string;
+  apiKey: string;
+} {
+  if (slot === "intent") {
+    return {
+      model: settings.intentModel,
+      baseUrl: settings.intentBaseUrl,
+      apiKey: settings.intentApiKey,
+    };
+  }
+  if (slot === "summary") {
+    return {
+      model: settings.summaryModel,
+      baseUrl: settings.summaryBaseUrl,
+      apiKey: settings.summaryApiKey,
+    };
+  }
+  return { model: "", baseUrl: "", apiKey: "" };
+}
+
+export function resolveSlot(slot = "chat"): [string, string, string] {
+  if (slot === "chat") {
+    return [settings.chatModel, settings.chatBaseUrl, settings.chatApiKey];
+  }
+  const named = slotSettings(slot);
+  return [
+    named.model || settings.chatModel,
+    named.baseUrl || settings.chatBaseUrl,
+    named.apiKey || settings.chatApiKey,
+  ];
+}
+
+interface ThinkingOptions {
+  modelKwargs?: Record<string, unknown>;
+}
+
+function thinkingKwargs(): ThinkingOptions {
+  const extra: Record<string, unknown> = {};
+  if (settings.chatThinking) {
+    extra.thinking = { type: settings.chatThinking };
+  }
+  if (settings.chatReasoningSplit) {
+    extra.reasoning_split = TRUTHY.has(
+      settings.chatReasoningSplit.trim().toLowerCase(),
+    );
+  }
+  const rawEffort = settings.chatReasoningEffort.trim();
+  if (rawEffort !== "") {
+    const effort = z
+      .enum(["none", "minimal", "low", "medium", "high", "xhigh", "max"])
+      .safeParse(rawEffort);
+    if (effort.success) {
+      extra.reasoning_effort = effort.data;
+    } else {
+      log.warn(
+        { value: settings.chatReasoningEffort },
+        "CHAT_REASONING_EFFORT is not one of none/minimal/low/medium/high/xhigh/max; ignoring",
+      );
+    }
+  }
+  if (Object.keys(extra).length === 0) {
+    return {};
+  }
+  return { modelKwargs: extra };
+}
+
+export interface GetModelOptions {
+  streaming?: boolean;
+  model?: string | null;
+  temperature?: number | null;
+  slot?: string;
+  thinking?: boolean;
+}
+
+export function getChatModel(options: GetModelOptions = {}): ChatOpenAI {
+  const {
+    streaming = false,
+    model = null,
+    temperature = null,
+    slot = "chat",
+    thinking = true,
+  } = options;
+  const [slotModel, baseURL, apiKey] = resolveSlot(slot);
+  if (!apiKey) {
+    throw new Error(
+      `missing API key for slot "${slot}" (set CHAT_API_KEY or ${slot.toUpperCase()}_API_KEY)`,
+    );
+  }
+  const thinkingOptions = thinking
+    ? thinkingKwargs()
+    : { modelKwargs: { thinking: { type: "disabled" } } };
+  return new ChatOpenAI({
+    model: model || slotModel,
+    apiKey,
+    configuration: { baseURL },
+    streaming,
+    streamUsage: true,
+    maxTokens: settings.maxOutputTokens,
+    temperature: temperature ?? 0.3,
+    ...thinkingOptions,
+  });
+}
+
+export interface StructuredOptions {
+  model?: string | null;
+  streaming?: boolean;
+  temperature?: number | null;
+  slot?: string;
+}
+
+export function structured<S extends z.ZodType>(
+  schema: S,
+  options: StructuredOptions = {},
+): Runnable<BaseLanguageModelInput, z.infer<S>> {
+  const { model = null, temperature = null, slot = "chat" } = options;
+  const streaming = options.streaming ?? true;
+  const [slotModel, slotBase] = resolveSlot(slot);
+  const name = String(model || slotModel || "").toLowerCase();
+
+  const m = getChatModel({
+    streaming,
+    model,
+    temperature,
+    slot,
+    thinking: false,
+  });
+  const fc = m.withStructuredOutput(schema, { method: "functionCalling" });
+
+  const warn = (attempt: number, why: string): void => {
+    log.warn(
+      { model: name, base_url: slotBase, attempt, why },
+      `structured output attempt ${attempt} failed; ${attempt === 1 ? "retrying once" : "giving up"}`,
+    );
+  };
+
+  const run = async (input: BaseLanguageModelInput): Promise<z.infer<S>> => {
+    for (const attempt of [1, 2]) {
+      try {
+        const raw = await fc.invoke(input);
+        if (raw !== null && raw !== undefined) {
+          return schema.parse(raw);
+        }
+        warn(attempt, "no tool_calls in response");
+      } catch (error) {
+        warn(
+          attempt,
+          error instanceof Error ? error.constructor.name : "Error",
+        );
+        if (attempt === 2) {
+          throw error;
+        }
+      }
+    }
+    throw new Error(
+      `${name} via ${slotBase} did not return tool_calls after two attempts`,
+    );
+  };
+
+  return RunnableLambda.from(run);
+}
