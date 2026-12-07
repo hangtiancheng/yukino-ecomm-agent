@@ -385,7 +385,7 @@ export class ChatPage extends LightElement {
           ref={(el: Element | undefined) => {
             enterOnce(el, { scale: 0.8, duration: 0.45 });
           }}
-          class="bg-primary shadow-e3 mb-6 grid h-28 w-28 place-items-center overflow-hidden rounded-[28px]"
+          class="bg-primary shadow-e3 mb-6 grid h-28 w-28 place-items-center overflow-hidden rounded-xl"
         >
           <lottie-anim
             src="/lottie/cat-hero.lottie"

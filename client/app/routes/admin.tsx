@@ -125,7 +125,7 @@ export class AdminPage extends DataLoaderElement<Overview> {
             Failed to load data: {this.loadError}
           </MissingBox>
         ) : this.data ? (
-          <div class="mt-4 grid [grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr))] gap-3.5">
+          <div class="mt-4 grid grid-cols-[repeat(auto-fill,minmax(min(320px,100%),1fr))] gap-3.5">
             {this.data.modules.map((m, i) => (
               <ModuleCard m={m} i={i} />
             ))}

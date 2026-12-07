@@ -423,7 +423,7 @@ export function ScoreCell({ v, redLine }: ScoreCellProps) {
 
 export function KvBox({ label, value }: { label: unknown; value: unknown }) {
   return (
-    <div class="bg-surface-container-high text-on-surface-variant text-label-small min-w-[88px] rounded-md px-3 py-2">
+    <div class="bg-surface-container-high text-on-surface-variant text-label-small min-w-22 rounded-md px-3 py-2">
       <b class="text-title-medium text-on-surface block font-medium tabular-nums">
         {value}
       </b>
