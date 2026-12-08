@@ -310,8 +310,7 @@
   /* Typefaces */
   --font-sans:
     "Yukino Sans", "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont,
-    "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
-    sans-serif;
+    "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   --font-mono:
     "Yukino Mono", "Maple Mono", "JetBrains Mono", "SF Mono", Menlo,
     "Cascadia Code", "PingFang SC", "Microsoft YaHei", monospace;
@@ -380,7 +379,7 @@ ledger-case-card {
 
 /* Ambient aurora — a soft wash of violet and ember behind the app. */
 body {
-  @apply font-sans text-on-surface bg-surface bg-fixed antialiased [text-rendering:optimizeLegibility];
+  @apply text-on-surface bg-surface bg-fixed font-sans antialiased [text-rendering:optimizeLegibility];
   @apply bg-[radial-gradient(48rem_34rem_at_108%_-8%,color-mix(in_srgb,var(--primary)_13%,transparent),transparent_62%),radial-gradient(42rem_30rem_at_-12%_4%,color-mix(in_srgb,var(--tertiary)_10%,transparent),transparent_58%),radial-gradient(38rem_28rem_at_50%_115%,color-mix(in_srgb,var(--chart-7)_8%,transparent),transparent_60%)];
 }
 
@@ -393,7 +392,7 @@ body {
 }
 
 :focus-visible {
-  @apply outline-solid outline-2 outline-primary outline-offset-2;
+  @apply outline-primary outline-2 outline-offset-2 outline-solid;
 }
 input:focus-visible,
 textarea:focus-visible,
@@ -412,7 +411,7 @@ select:focus-visible {
   @apply bg-transparent;
 }
 .scroll-slim::-webkit-scrollbar-thumb {
-  @apply bg-outline-variant border-2 border-transparent rounded-full bg-clip-content;
+  @apply bg-outline-variant rounded-full border-2 border-transparent bg-clip-content;
 }
 .scroll-slim::-webkit-scrollbar-thumb:hover {
   @apply bg-outline;
@@ -437,7 +436,7 @@ select:focus-visible {
   @apply relative;
 }
 .edge-lit::before {
-  @apply absolute inset-x-0 top-0 h-px rounded-[inherit] pointer-events-none content-[''];
+  @apply pointer-events-none absolute inset-x-0 top-0 h-px rounded-[inherit] content-[''];
   @apply bg-[linear-gradient(90deg,transparent,color-mix(in_srgb,var(--primary)_26%,transparent)_22%,color-mix(in_srgb,var(--tertiary)_20%,transparent)_78%,transparent)];
 }
 
@@ -445,6 +444,6 @@ select:focus-visible {
   *,
   *::before,
   *::after {
-    @apply [animation-duration:0.01ms]! [animation-iteration-count:1]! [transition-duration:0.01ms]!;
+    @apply [transition-duration:0.01ms]! [animation-duration:0.01ms]! [animation-iteration-count:1]!;
   }
 }

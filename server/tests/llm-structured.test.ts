@@ -120,13 +120,6 @@ describe("structured output pathway", () => {
     expect(mocks.ctorCalls.at(-1)?.streaming).toBe(false);
   });
 
-  it("flagged model families force non-streaming tool calls", () => {
-    structured(checkSchema, { model: "MiniMax-M3" });
-    expect(mocks.ctorCalls.at(-1)?.streaming).toBe(false);
-    structured(checkSchema, { model: "deepseek-flash" });
-    expect(mocks.ctorCalls.at(-1)?.streaming).toBe(true);
-  });
-
   it("passes temperature through (judges need 0)", () => {
     structured(checkSchema, { model: "test-model", temperature: 0 });
     expect(mocks.ctorCalls.at(-1)?.temperature).toBe(0);

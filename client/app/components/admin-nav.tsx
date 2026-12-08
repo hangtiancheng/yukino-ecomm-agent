@@ -135,7 +135,7 @@ export class AdminNav extends LightElement {
         >
           <span
             ref={this.pillRef}
-            class="bg-secondary-container absolute inset-y-1.5 left-0 rounded-full shadow-e1"
+            class="bg-secondary-container shadow-e1 absolute inset-y-1.5 left-0 rounded-full"
             aria-hidden="true"
           />
           <span class="bg-primary text-label-large relative z-10 mx-1 flex shrink-0 items-center gap-1.5 rounded-full py-1.5 pr-3.5 pl-2 font-semibold text-white">

@@ -1,10 +1,13 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 
-import {
-  compute,
-  describe as describeBudget,
-  lookupWindow,
-} from "#/core/budget.ts";
+import { settings } from "#/config.ts";
+import { compute, describe as describeBudget } from "#/core/budget.ts";
+
+const savedModelContextWindow = settings.modelContextWindow;
+
+afterEach(() => {
+  settings.modelContextWindow = savedModelContextWindow;
+});
 
 describe("budget", () => {
   it("treats a large window as healthy", () => {
@@ -21,8 +24,15 @@ describe("budget", () => {
     expect(describeBudget(b)).toContain("healthy=no");
   });
 
-  it("looks up known model windows by prefix", () => {
-    expect(lookupWindow("deepseek-ai/deepseek-flash")[0]).toBe(1_048_576);
-    expect(lookupWindow("unknown-model")[1]).toBe(false);
-  });
+  it.each([
+    [0, 65_536],
+    [32_768, 32_768],
+    [128_000, 128_000],
+  ])(
+    "uses window %i from config with resolved capacity %i",
+    (configured, expected) => {
+      settings.modelContextWindow = configured;
+      expect(compute().window).toBe(expected);
+    },
+  );
 });

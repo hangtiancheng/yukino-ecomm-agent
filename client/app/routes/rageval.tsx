@@ -1260,7 +1260,7 @@ export class RagEvalPage extends DataLoaderElement<Overview> {
           />
           <Stat
             label="Embedding / rerank"
-            value="qwen3.7-text-embedding-flash · reranker-v2-m3"
+            value="qwen3.7-text-embedding-flash · qwen3.7-text-rerank"
             small
           />
           <Stat label="Judge model" value={m.chat_model ?? "—"} small />

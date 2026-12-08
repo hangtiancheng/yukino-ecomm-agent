@@ -159,7 +159,14 @@ describe("run_summary", () => {
 describe("maybe_schedule_summary", () => {
   it("runs in the background when layer 2 is over budget", async () => {
     const { cid } = await conversationWithLayer2();
-    await summarizer.maybeScheduleSummary(cid);
+    const { settings } = await import("#/config.ts");
+    const savedWindow = settings.modelContextWindow;
+    settings.modelContextWindow = 1_000;
+    try {
+      await summarizer.maybeScheduleSummary(cid);
+    } finally {
+      settings.modelContextWindow = savedWindow;
+    }
     // background task: poll until the segment lands (or time out)
     for (let i = 0; i < 50; i += 1) {
       const conv = await repository.getConversation(cid);

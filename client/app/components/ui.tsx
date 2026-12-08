@@ -152,7 +152,7 @@ export function Panel({
         enterOnce(el, { y: 14 });
       }}
       class={cn(
-        "edge-lit bg-card border-outline-variant/60 shadow-e1 mt-4 rounded-xl border p-4 transition-[box-shadow,transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-primary/20 hover:shadow-e3 sm:px-5 sm:py-4.5",
+        "edge-lit bg-card border-outline-variant/60 shadow-e1 hover:border-primary/20 hover:shadow-e3 mt-4 rounded-xl border p-4 transition-[box-shadow,transform,border-color] duration-200 hover:-translate-y-0.5 sm:px-5 sm:py-4.5",
         tight && "pb-4",
         cls,
       )}
@@ -182,7 +182,10 @@ export interface TopBarProps {
 export function TopBar({ title, sub, children }: TopBarProps) {
   return (
     <div class="edge-lit bg-card border-outline-variant/60 shadow-e2 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border px-4 py-4 sm:px-5">
-      <span class="bg-primary mr-0.5 h-8 w-1.5 shrink-0 rounded-full" aria-hidden="true" />
+      <span
+        class="bg-primary mr-0.5 h-8 w-1.5 shrink-0 rounded-full"
+        aria-hidden="true"
+      />
       <h1 class="text-primary text-title-large sm:text-headline-small font-semibold tracking-tight sm:font-semibold">
         {title}
       </h1>
@@ -239,7 +242,7 @@ export interface StatProps {
 
 export function Stat({ label, value, tone, small }: StatProps) {
   return (
-    <div class="edge-lit bg-card border-outline-variant/60 shadow-e1 min-w-28 rounded-xl border px-4 py-2.5 transition-[box-shadow,border-color] duration-200 hover:border-primary/20 hover:shadow-e2">
+    <div class="edge-lit bg-card border-outline-variant/60 shadow-e1 hover:border-primary/20 hover:shadow-e2 min-w-28 rounded-xl border px-4 py-2.5 transition-[box-shadow,border-color] duration-200">
       <span class="text-label-medium text-on-surface-variant block">
         {label}
       </span>

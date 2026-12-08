@@ -1,44 +1,12 @@
 import { settings } from "#/config.ts";
 
-const KNOWN_WINDOWS: Record<string, number> = {
-  "minimax-m3": 1_000_000,
-  "minimax-m2": 204_800,
-  "deepseek-flash": 1_048_576,
-  "deepseek-v4": 1_048_576,
-  "deepseek-v3": 131_072,
-  "deepseek-chat": 131_072,
-  "deepseek-reasoner": 131_072,
-  qwen3: 131_072,
-  "qwen-max": 32_768,
-  "glm-4": 131_072,
-  "kimi-k2": 262_144,
-  "moonshot-v1-128k": 131_072,
-  "gpt-4.1": 1_047_576,
-  "gpt-4o": 128_000,
-  "claude-": 200_000,
-};
-const FALLBACK_WINDOW = 32_768;
-
-export function lookupWindow(model: string): [number, boolean] {
-  const name = String(model ?? "")
-    .trim()
-    .toLowerCase()
-    .split("/")
-    .pop();
-  let hit: string | null = null;
-  for (const key of Object.keys(KNOWN_WINDOWS)) {
-    if (name?.startsWith(key) && (hit === null || key.length > hit.length)) {
-      hit = key;
-    }
-  }
-  return hit ? [KNOWN_WINDOWS[hit], true] : [FALLBACK_WINDOW, false];
-}
+const FALLBACK_WINDOW = 65_536;
 
 export function resolveWindow(): number {
   if (settings.modelContextWindow > 0) {
     return settings.modelContextWindow;
   }
-  return lookupWindow(settings.chatModel)[0];
+  return FALLBACK_WINDOW;
 }
 
 export function summaryTokens(): number {

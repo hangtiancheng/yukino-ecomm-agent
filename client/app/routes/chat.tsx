@@ -422,7 +422,7 @@ export class ChatPage extends LightElement {
                   delay: 0.18 + 0.06 * i,
                 });
               }}
-              class="bg-card border-outline-variant/80 text-on-surface-variant hover:border-primary/40 hover:bg-primary-container/40 hover:text-primary text-body-small shadow-e1 cursor-pointer rounded-2xl border px-4 py-2.5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-e2 active:scale-[0.97]"
+              class="bg-card border-outline-variant/80 text-on-surface-variant hover:border-primary/40 hover:bg-primary-container/40 hover:text-primary text-body-small shadow-e1 hover:shadow-e2 cursor-pointer rounded-2xl border px-4 py-2.5 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97]"
               onClick={() => {
                 if (!this.busy) {
                   this.submit(s);
@@ -506,7 +506,7 @@ export class ChatPage extends LightElement {
 
           <footer class="border-outline-variant border-t p-3 sm:p-4">
             <div class="mx-auto w-full max-w-3xl">
-              <div class="bg-card border-outline-variant/80 focus-within:border-primary/45 focus-within:shadow-e2 flex items-end gap-2 rounded-2xl border px-4 py-2.5 shadow-e1 transition-[border-color,box-shadow] duration-200">
+              <div class="bg-card border-outline-variant/80 focus-within:border-primary/45 focus-within:shadow-e2 shadow-e1 flex items-end gap-2 rounded-2xl border px-4 py-2.5 transition-[border-color,box-shadow] duration-200">
                 <textarea
                   ref={this.inputRef}
                   rows={1}
@@ -530,7 +530,7 @@ export class ChatPage extends LightElement {
                   onClick={() => {
                     this.submit();
                   }}
-                  class="bg-primary text-on-primary hover:bg-primary-hover hover:shadow-e2 disabled:bg-on-surface/12 disabled:text-on-surface-variant grid h-10 w-10 shrink-0 cursor-pointer place-items-center rounded-full shadow-e1 transition-all duration-200 hover:-translate-y-px active:scale-95 disabled:cursor-not-allowed disabled:shadow-none"
+                  class="bg-primary text-on-primary hover:bg-primary-hover hover:shadow-e2 disabled:bg-on-surface/12 disabled:text-on-surface-variant shadow-e1 grid h-10 w-10 shrink-0 cursor-pointer place-items-center rounded-full transition-all duration-200 hover:-translate-y-px active:scale-95 disabled:cursor-not-allowed disabled:shadow-none"
                 >
                   <Icon name="send" class="h-5 w-5" />
                 </button>
