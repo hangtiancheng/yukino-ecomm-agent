@@ -309,11 +309,11 @@
 
   /* Typefaces */
   --font-sans:
-    "Yukino Sans", "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont,
-    "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    "Sarasa Gothic SC", "PingFang SC", "Microsoft YaHei", "Yukino",
+    "Maple Mono", Menlo, "Cascadia Code", sans-serif;
   --font-mono:
-    "Yukino Mono", "Maple Mono", "JetBrains Mono", "SF Mono", Menlo,
-    "Cascadia Code", "PingFang SC", "Microsoft YaHei", monospace;
+    "Yukino", "Maple Mono", Menlo, "Cascadia Code", "Sarasa Gothic SC",
+    "PingFang SC", "Microsoft YaHei", monospace;
 }
 
 html,
