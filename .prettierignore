@@ -1,0 +1,9 @@
+pnpm-lock.yaml
+server/deploy/
+server/generated/
+server/data/kb/
+server/data/rag/
+server/data/observability/
+server/tests/data/
+server/log/
+**/dist/

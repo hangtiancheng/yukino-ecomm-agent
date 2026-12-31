@@ -1,0 +1,67 @@
+import { customElement, createRef, state } from "@yukino.js/lit-jsx";
+import { animate } from "motion";
+
+import { Btn } from "~/components/buttons";
+import { Icon } from "~/lib/icons";
+import { LightElement } from "~/lib/light-element";
+import { EASE_STANDARD } from "~/lib/motion";
+import {
+  currentTheme,
+  subscribeTheme,
+  toggleTheme,
+  type Theme,
+} from "~/lib/theme";
+
+@customElement("theme-toggle")
+export class ThemeToggle extends LightElement {
+  @state() private theme: Theme = "light";
+  private iconRef = createRef<HTMLSpanElement>();
+  private unsub?: () => void;
+
+  override connectedCallback(): void {
+    super.connectedCallback();
+    this.theme = currentTheme();
+    this.unsub = subscribeTheme(() => {
+      this.theme = currentTheme();
+    });
+  }
+
+  override disconnectedCallback(): void {
+    super.disconnectedCallback();
+    this.unsub?.();
+  }
+
+  protected override updated(
+    changed: Map<string | number | symbol, unknown>,
+  ): void {
+    if (changed.has("theme") && changed.get("theme") !== undefined) {
+      const el = this.iconRef.value;
+      if (el) {
+        animate(
+          el,
+          { rotate: [-60, 0], opacity: [0, 1], scale: [0.7, 1] },
+          { duration: 0.22, ease: EASE_STANDARD },
+        );
+      }
+    }
+  }
+
+  protected override render() {
+    const dark = this.theme === "dark";
+    const label = dark ? "Switch to light mode" : "Switch to dark mode";
+    return (
+      <Btn
+        size="icon"
+        variant="ghost"
+        onClick={toggleTheme}
+        aria-label={label}
+        title={label}
+        class="text-on-surface-variant hover:bg-surface-container hover:text-primary"
+      >
+        <span ref={this.iconRef} class="grid place-items-center">
+          <Icon name={dark ? "sun" : "moon"} class="h-5 w-5" />
+        </span>
+      </Btn>
+    );
+  }
+}

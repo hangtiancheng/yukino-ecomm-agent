@@ -1,0 +1,55 @@
+{
+  "name": "client",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Yukino Ecomm — Mobile-friendly chat and operator console",
+  "keywords": [
+    "lit",
+    "tailwindcss",
+    "vite",
+    "chat"
+  ],
+  "homepage": "https://github.com/hangtiancheng/yukino-ecomm-agent/tree/main/client",
+  "bugs": {
+    "url": "https://github.com/hangtiancheng/yukino-ecomm-agent/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hangtiancheng/yukino-ecomm-agent.git",
+    "directory": "client"
+  },
+  "author": "https://github.com/hangtiancheng",
+  "license": "ISC",
+  "type": "module",
+  "engines": {
+    "node": ">=24",
+    "pnpm": ">=12"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "format": "pnpm -C .. exec prettier --write client",
+    "lint": "pnpm -C .. exec eslint --quiet client",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "start": "pnpm preview",
+    "typecheck": "tsc",
+    "lint:fix": "pnpm -C .. exec eslint --quiet --fix client",
+    "format:check": "pnpm -C .. exec prettier --check client",
+    "test": "node --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "@lottiefiles/dotlottie-web": "^0.80.0",
+    "@yukino.js/lit-jsx": "0.0.4",
+    "chart.js": "^4.5.1",
+    "lit": "^3.3.3",
+    "lucide-static": "^1.54.0",
+    "motion": "^13.5.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/node": "^24.19.2",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^5.9.3",
+    "vite": "^8.3.4"
+  }
+}
